@@ -14,6 +14,17 @@ public class Cart : EntityBase<Cart, CartId>, IAggregateRoot
     _items.Add(item);
   }
 
+  public bool RemoveItem(int productId)
+  {
+    var item = _items.FirstOrDefault(i => i.ProductId == productId);
+    if (item == null)
+    {
+      return false;
+    }
+    _items.Remove(item);
+    return true;
+  }
+
   public void UpdateItemQuantity(int productId, int quantity)
   {
     var item = _items.FirstOrDefault(i => i.ProductId == productId);

@@ -42,6 +42,10 @@ Content-Type: application/json
 GET {{MinimalClean_HostAddress}}/cart/{{MinimalClean_CartId}}
 Accept: application/json
 
+### Remove Item from Cart
+DELETE {{MinimalClean_HostAddress}}/cart/{{MinimalClean_CartId}}/items/1
+Accept: application/json
+
 ### Checkout
 POST {{MinimalClean_HostAddress}}/cart/{{MinimalClean_CartId}}/checkout
 Content-Type: application/json
